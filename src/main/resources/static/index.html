@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>人工审批门禁网关 · 长任务 Agent 审批工作台</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">APG</div>
+        <div class="brand-text">
+            <h1>人工审批门禁网关</h1>
+            <p>Human-in-the-loop Gate · 挂起 / 三态决策 / 持久化队列 / ResumeToken 防跨单恢复</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="pendingBadge">待处理 --</span>
+        <span class="pill" id="escBadge">升级 --</span>
+        <span class="pill pill-ok" id="avgBadge">平均处理 --</span>
+        <button class="btn ghost" id="btnNew">模拟新申请</button>
+        <button class="btn ghost" id="btnReset">重置演示</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="layout">
+        <aside class="panel list-panel">
+            <div class="panel-head">
+                <h2>待审批队列</h2>
+                <button class="btn small" id="btnScan">扫描升级</button>
+            </div>
+            <div class="queue-list" id="queue">
+                <div class="empty">暂无待审批事项</div>
+            </div>
+        </aside>
+
+        <section class="panel detail-panel" id="detail">
+            <div class="empty big">
+                <div class="empty-icon">◎</div>
+                <p>选择左侧审批事项进行处理</p>
+            </div>
+        </section>
+    </div>
+
+    <div class="grid-2">
+        <section class="panel history-panel">
+            <div class="panel-head">
+                <h2>审批历史</h2>
+                <span class="hint">已决策记录，含处理时长</span>
+            </div>
+            <div class="panel-pad" id="historyBox"></div>
+        </section>
+        <section class="panel audit-panel">
+            <div class="panel-head">
+                <h2>审计日志</h2>
+                <span class="hint">谁 · 何时 · 哪条 · 结果</span>
+            </div>
+            <div class="panel-pad" id="auditBox"></div>
+        </section>
+    </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
